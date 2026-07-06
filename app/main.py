@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.auth import google as google_auth
 from app.config import settings
 from app.database import Base, engine
-from app.routers import excuse, library, user
+from app.routers import battle, excuse, library, user
 
 # 앱 시작 시 테이블 자동 생성 (개발 환경용, 프로덕션은 alembic 마이그레이션 사용)
 Base.metadata.create_all(bind=engine)
@@ -17,13 +17,14 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# CORS 설정 (프론트엔드 개발 서버 허용)
+# CORS 설정
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],  # React / Vite
+    allow_origins=settings.allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # 라우터 등록
@@ -31,6 +32,7 @@ app.include_router(google_auth.router)
 app.include_router(excuse.router)
 app.include_router(library.router)
 app.include_router(user.router)
+app.include_router(battle.router)
 
 
 @app.get("/", tags=["health"])

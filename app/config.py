@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_redirect_uri: str  # e.g. http://localhost:8000/auth/google/callback
 
+    # CORS
+    allowed_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+
+    # AI 서버
+    ai_base_url: str = "http://localhost:8001"
+
     # JWT (로그인 후 발급할 액세스 토큰)
     jwt_secret_key: str
     jwt_algorithm: str = "HS256"
