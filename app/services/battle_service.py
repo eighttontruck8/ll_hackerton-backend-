@@ -5,7 +5,6 @@
 TODO: 프로덕션 배포 시 Redis 또는 DB 기반 세션 스토어로 교체 권장.
 """
 
-import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -29,15 +28,15 @@ MAX_TURNS = 3
 INITIAL_SUSPICION = 60
 
 
-def create_session(quest_id: str, excuse_text: str) -> BattleSession:
-    """새 배틀 세션 생성 및 등록"""
+def create_session(quest_id: str, excuse_text: str, battle_id: str, suspicion: int = INITIAL_SUSPICION) -> BattleSession:
+    """새 배틀 세션 생성 및 등록. battle_id는 AI 서버에서 발급된 값을 사용."""
     session = BattleSession(
-        battle_id=str(uuid.uuid4()),
+        battle_id=battle_id,
         quest_id=quest_id,
         excuse_text=excuse_text,
-        suspicion=INITIAL_SUSPICION,
+        suspicion=suspicion,
     )
-    _sessions[session.battle_id] = session
+    _sessions[battle_id] = session
     return session
 
 

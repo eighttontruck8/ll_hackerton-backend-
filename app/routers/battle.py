@@ -43,13 +43,8 @@ async def start_battle(body: BattleStartRequest):
     suspicion: int = ai_response.get("suspicion", 60)
     enemy_line: str = ai_response.get("enemy_line", "")
 
-    # 로컬 세션 등록 (battle_id는 AI 서버에서 발급된 값 그대로 사용)
-    session = battle_service.create_session(body.quest_id, body.excuse_text)
-    # AI가 발급한 battle_id로 덮어쓰기
-    battle_service._sessions.pop(session.battle_id)
-    session.battle_id = battle_id
-    session.suspicion = suspicion
-    battle_service._sessions[battle_id] = session
+    # AI가 발급한 battle_id로 세션 등록
+    battle_service.create_session(body.quest_id, body.excuse_text, battle_id, suspicion)
 
     return BattleStartResponse(
         battle_id=battle_id,
